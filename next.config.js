@@ -1,6 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   pageExtensions: ["js", "jsx", "ts", "tsx"],
+  async redirects() {
+    return [
+      // /ibe always points at the current IBE edition (temporary, changes every year)
+      { source: "/ibe", destination: "/ibe-2027", permanent: false },
+    ]
+  },
   images: {
     remotePatterns: [
       {
