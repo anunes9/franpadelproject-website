@@ -19,12 +19,17 @@ interface Props {
   locale: string
 }
 
-function SectionLabel({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+// Sections alternate between dark (navy) and light (white / off-white) backgrounds
+const DARK = 'bg-[#0a1e33] text-white'
+const LIGHT = 'bg-white text-fran-navy'
+const LIGHT_ALT = 'bg-[#f4f6f6] text-fran-navy'
+
+function SectionLabel({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
     <div className='flex items-center gap-3 mb-4'>
-      <div className={`w-8 h-px ${dark ? 'bg-fran-navy' : 'bg-fran-teal'}`} />
+      <div className={`w-8 h-px ${light ? 'bg-green-600' : 'bg-fran-teal'}`} />
       <span
-        className={`text-xs font-mono tracking-widest uppercase ${dark ? 'text-fran-navy' : 'text-fran-teal'}`}
+        className={`text-xs font-mono font-bold tracking-widest uppercase ${light ? 'text-green-600' : 'text-fran-teal'}`}
       >
         {children}
       </span>
@@ -32,10 +37,18 @@ function SectionLabel({ children, dark = false }: { children: React.ReactNode; d
   )
 }
 
-function SectionTitle({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+function SectionTitle({
+  children,
+  className = '',
+  light = false,
+}: {
+  children: React.ReactNode
+  className?: string
+  light?: boolean
+}) {
   return (
     <h2
-      className={`font-display font-black text-white uppercase tracking-tighter leading-tight mb-12 md:mb-16 ibe-reveal ${className}`}
+      className={`font-display font-black ${light ? 'text-fran-navy' : 'text-white'} uppercase tracking-tighter leading-tight mb-12 md:mb-16 ibe-reveal ${className}`}
       style={{ fontSize: 'clamp(2rem, 5vw, 3.75rem)' }}
     >
       {children}
@@ -215,18 +228,18 @@ export default function IBE2027({ locale }: Props) {
       </section>
 
       {/* ── ABOUT ── */}
-      <section id='about' className='py-20 md:py-28 border-t border-white/5'>
+      <section id='about' className={`py-20 md:py-28 ${LIGHT}`}>
         <div className='container max-w-7xl mx-auto px-6 ibe-reveal'>
-          <SectionLabel>{tr('about-tag')}</SectionLabel>
+          <SectionLabel light>{tr('about-tag')}</SectionLabel>
           <h2
-            className='font-display font-black leading-tight tracking-tighter mb-10 text-white'
+            className='font-display font-black leading-tight tracking-tighter mb-10 text-fran-navy'
             style={{ fontSize: 'clamp(2rem, 5vw, 4rem)' }}
           >
             {tr('about-title-1')}
             <br />
-            <span className='outline-text-teal'>{tr('about-title-2')}</span>
+            <span className='text-green-600'>{tr('about-title-2')}</span>
           </h2>
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 text-white/60 leading-relaxed text-base md:text-lg'>
+          <div className='grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 text-fran-navy/70 leading-relaxed text-base md:text-lg'>
             <p>{tr('about-p1')}</p>
             <p>{tr('about-p2')}</p>
           </div>
@@ -234,7 +247,7 @@ export default function IBE2027({ locale }: Props) {
       </section>
 
       {/* ── NUMBERS ── */}
-      <section id='numbers' className='py-20 md:py-28 border-t border-white/5 bg-fran-navy/40'>
+      <section id='numbers' className={`py-20 md:py-28 ${DARK}`}>
         <div className='container max-w-7xl mx-auto px-6'>
           <SectionLabel>{tr('numbers-tag')}</SectionLabel>
           <SectionTitle>{tr('numbers-title')}</SectionTitle>
@@ -259,18 +272,18 @@ export default function IBE2027({ locale }: Props) {
       </section>
 
       {/* ── HISTORY ── */}
-      <section id='history' className='py-20 md:py-28 border-t border-white/5'>
+      <section id='history' className={`py-20 md:py-28 ${LIGHT}`}>
         <div className='container max-w-7xl mx-auto px-6'>
-          <SectionLabel>{tr('history-tag')}</SectionLabel>
-          <SectionTitle>{tr('history-title')}</SectionTitle>
+          <SectionLabel light>{tr('history-tag')}</SectionLabel>
+          <SectionTitle light>{tr('history-title')}</SectionTitle>
           <div className='grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 border-t-2 border-fran-teal pt-10'>
             {IBE_2027_HISTORIC_FIGURES.map((f) => (
               <div key={f.id} className='ibe-reveal'>
-                <p className='text-fran-teal text-xs font-mono tracking-widest uppercase mb-3'>
+                <p className='text-green-600 text-xs font-mono font-bold tracking-widest uppercase mb-3'>
                   {tr(`${f.id}-label`)}
                 </p>
-                <h3 className='font-display font-black text-xl md:text-2xl text-white leading-tight mb-4'>{f.name}</h3>
-                <p className='text-white/60 text-sm md:text-base leading-relaxed'>{tr(`${f.id}-desc`)}</p>
+                <h3 className='font-display font-black text-xl md:text-2xl text-fran-navy leading-tight mb-4'>{f.name}</h3>
+                <p className='text-fran-navy/70 text-sm md:text-base leading-relaxed'>{tr(`${f.id}-desc`)}</p>
               </div>
             ))}
           </div>
@@ -278,29 +291,29 @@ export default function IBE2027({ locale }: Props) {
       </section>
 
       {/* ── METHODOLOGY ── */}
-      <section id='methodology' className='py-20 md:py-28 border-t border-white/5 bg-fran-navy/40'>
+      <section id='methodology' className={`py-20 md:py-28 ${LIGHT_ALT}`}>
         <div className='container max-w-7xl mx-auto px-6'>
-          <SectionLabel>{tr('method-tag')}</SectionLabel>
-          <SectionTitle>{tr('method-title')}</SectionTitle>
-          <div className='grid grid-cols-1 md:grid-cols-3 gap-px bg-white/5'>
+          <SectionLabel light>{tr('method-tag')}</SectionLabel>
+          <SectionTitle light>{tr('method-title')}</SectionTitle>
+          <div className='grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6'>
             {steps.map((s, i) => (
               <div
                 key={s.n}
-                className='relative bg-[#0a1e33] p-8 md:p-10 border-t-2 border-fran-teal ibe-reveal'
+                className='relative bg-white p-8 md:p-10 border-t-4 border-fran-teal shadow-sm ibe-reveal'
                 style={{ animationDelay: `${i * 120}ms` }}
               >
                 <div
                   className='absolute top-6 right-8 font-display font-black leading-none select-none'
-                  style={{ color: 'rgba(104,191,163,0.08)', fontSize: '6rem' }}
+                  style={{ color: 'rgba(15,38,64,0.05)', fontSize: '6rem' }}
                   aria-hidden
                 >
                   {String(s.n).padStart(2, '0')}
                 </div>
-                <p className='text-fran-teal text-xs font-mono tracking-widest uppercase mb-4'>
+                <p className='text-green-600 text-xs font-mono font-bold tracking-widest uppercase mb-4'>
                   {tr('step')} {s.n}
                 </p>
-                <h3 className='font-display font-black text-xl md:text-2xl text-white leading-tight mb-3'>{s.title}</h3>
-                <p className='text-white/60 text-sm md:text-base leading-relaxed'>{s.desc}</p>
+                <h3 className='font-display font-black text-xl md:text-2xl text-fran-navy leading-tight mb-3'>{s.title}</h3>
+                <p className='text-fran-navy/70 text-sm md:text-base leading-relaxed'>{s.desc}</p>
               </div>
             ))}
           </div>
@@ -323,7 +336,7 @@ export default function IBE2027({ locale }: Props) {
       </section>
 
       {/* ── WHO LEADS ── */}
-      <section id='who-leads' className='py-20 md:py-28'>
+      <section id='who-leads' className={`py-20 md:py-28 ${DARK}`}>
         <div className='container max-w-7xl mx-auto px-6'>
           <div className='grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-12 lg:gap-16 items-center'>
             <div className='relative max-w-md mx-auto lg:mx-0 w-full ibe-reveal'>
@@ -359,20 +372,23 @@ export default function IBE2027({ locale }: Props) {
       </section>
 
       {/* ── COACHES ── */}
-      <section id='coaches' className='py-20 md:py-28 border-t border-white/5 bg-fran-navy/40'>
+      <section id='coaches' className={`py-20 md:py-28 ${LIGHT_ALT}`}>
         <div className='container max-w-7xl mx-auto px-6'>
           <div className='flex items-start justify-between gap-6'>
             <div>
-              <SectionLabel>{tr('coaches-tag')}</SectionLabel>
-              <SectionTitle>{tr('head-coaches')}</SectionTitle>
+              <SectionLabel light>{tr('coaches-tag')}</SectionLabel>
+              <SectionTitle light>{tr('head-coaches')}</SectionTitle>
             </div>
-            <Image
-              src={`${ASSETS}/logo-legend-padel-academy.png`}
-              alt='Legend Padel Academy'
-              width={730}
-              height={642}
-              className='h-16 md:h-20 w-auto shrink-0'
-            />
+            {/* The Legend logo is light-coloured, so it sits on a navy tile */}
+            <div className='bg-fran-navy p-3 md:p-4 shrink-0'>
+              <Image
+                src={`${ASSETS}/logo-legend-padel-academy.png`}
+                alt='Legend Padel Academy'
+                width={730}
+                height={642}
+                className='h-12 md:h-16 w-auto'
+              />
+            </div>
           </div>
           <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6'>
             {IBE_2027_HEAD_COACHES.map((c) => (
@@ -381,8 +397,8 @@ export default function IBE2027({ locale }: Props) {
           </div>
 
           <div className='mt-20 md:mt-28'>
-            <SectionLabel>{tr('coaches-tag')}</SectionLabel>
-            <SectionTitle>{tr('assistant-coaches')}</SectionTitle>
+            <SectionLabel light>{tr('coaches-tag')}</SectionLabel>
+            <SectionTitle light>{tr('assistant-coaches')}</SectionTitle>
             <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6'>
               {IBE_2027_ASSISTANT_COACHES.map((c) => (
                 <CoachCard key={c.id} coach={c} locale={locale} showBullets />
@@ -393,15 +409,17 @@ export default function IBE2027({ locale }: Props) {
       </section>
 
       {/* ── PRICING ── */}
-      <section id='pricing' className='py-20 md:py-28 border-t border-white/5 scroll-mt-20'>
+      <section id='pricing' className={`py-20 md:py-28 scroll-mt-20 ${LIGHT}`}>
         <div className='container max-w-7xl mx-auto px-6'>
-          <SectionLabel>{tr('pricing-tag')}</SectionLabel>
-          <SectionTitle className='!mb-4'>{tr('pricing-title')}</SectionTitle>
-          <p className='text-white/60 text-base md:text-lg mb-12'>{tr('pricing-note')}</p>
+          <SectionLabel light>{tr('pricing-tag')}</SectionLabel>
+          <SectionTitle light className='!mb-4'>
+            {tr('pricing-title')}
+          </SectionTitle>
+          <p className='text-fran-navy/70 text-base md:text-lg mb-12'>{tr('pricing-note')}</p>
 
           <div className='space-y-6'>
             {IBE_2027_PRICING.map((p) => (
-              <div key={p.format} className='grid grid-cols-1 lg:grid-cols-[1.2fr_2fr] gap-px bg-white/10 ibe-reveal'>
+              <div key={p.format} className='grid grid-cols-1 lg:grid-cols-[1.2fr_2fr] gap-3 ibe-reveal'>
                 <div className='bg-fran-navy p-7 md:p-8 flex flex-col'>
                   <h3 className='font-display font-black text-2xl md:text-3xl text-white mb-4'>
                     {tr(`format-${p.format}`)}
@@ -425,19 +443,19 @@ export default function IBE2027({ locale }: Props) {
                     <ArrowRight className='w-4 h-4 group-hover:translate-x-1 transition-transform' />
                   </a>
                 </div>
-                <div className='grid grid-cols-1 sm:grid-cols-3 gap-px bg-white/10'>
+                <div className='grid grid-cols-1 sm:grid-cols-3 gap-3'>
                   {p.prices.map((x) => (
-                    <div key={x.players} className='bg-[#0a1e33] p-7 md:p-8'>
-                      <p className='text-fran-teal text-xs font-mono tracking-widest uppercase mb-3'>
+                    <div key={x.players} className='bg-[#f4f6f6] p-7 md:p-8 flex flex-col justify-center'>
+                      <p className='text-green-600 text-xs font-mono font-bold tracking-widest uppercase mb-3'>
                         {x.players} {tr('players')}
                       </p>
                       <p
-                        className='font-display font-black text-white leading-none whitespace-nowrap'
+                        className='font-display font-black text-fran-navy leading-none whitespace-nowrap'
                         style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)' }}
                       >
                         {formatPrice(locale, x.price)}
                       </p>
-                      <p className='text-white/40 text-xs mt-2'>{tr('per-person')}</p>
+                      <p className='text-fran-navy/50 text-xs mt-2'>{tr('per-person')}</p>
                     </div>
                   ))}
                 </div>
@@ -448,23 +466,25 @@ export default function IBE2027({ locale }: Props) {
       </section>
 
       {/* ── REGISTRATION ── */}
-      <section id='register' className='py-20 md:py-28 border-t border-white/5 bg-fran-navy/40 scroll-mt-20'>
+      <section id='register' className={`py-20 md:py-28 scroll-mt-20 ${LIGHT_ALT}`}>
         {/* The navbar's "Book now" button targets #contact on every page */}
         <span id='contact' className='block relative -top-20' aria-hidden />
         <div className='container max-w-7xl mx-auto px-6'>
-          <SectionLabel>{tr('register-tag')}</SectionLabel>
-          <SectionTitle className='!mb-4'>{tr('register-title')}</SectionTitle>
-          <p className='text-white/60 text-base md:text-lg mb-12 max-w-2xl'>{tr('register-intro')}</p>
+          <SectionLabel light>{tr('register-tag')}</SectionLabel>
+          <SectionTitle light className='!mb-4'>
+            {tr('register-title')}
+          </SectionTitle>
+          <p className='text-fran-navy/70 text-base md:text-lg mb-12 max-w-2xl'>{tr('register-intro')}</p>
 
           <div className='grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6'>
             <IBERegistrationForm locale={locale} />
 
-            <aside className='bg-white text-fran-navy p-7 md:p-8 border-t-4 border-fran-teal flex flex-col'>
-              <p className='text-green-600 text-xs font-bold tracking-widest uppercase mb-6'>{tr('students-tag')}</p>
+            <aside className='bg-fran-navy text-white p-7 md:p-8 border-t-4 border-fran-teal flex flex-col'>
+              <p className='text-fran-teal text-xs font-bold tracking-widest uppercase mb-6'>{tr('students-tag')}</p>
               <h3 className='font-display font-black text-2xl md:text-3xl leading-tight mb-4'>
                 {tr('students-title')}
               </h3>
-              <p className='text-fran-navy/70 text-sm md:text-base mb-8'>{tr('students-desc')}</p>
+              <p className='text-white/70 text-sm md:text-base mb-8'>{tr('students-desc')}</p>
               <a
                 href='mailto:fran@franpadelproject.com'
                 className='mt-auto inline-flex items-center gap-2 font-bold break-all hover:underline'
@@ -478,7 +498,7 @@ export default function IBE2027({ locale }: Props) {
       </section>
 
       {/* ── PREVIOUS EDITION ── */}
-      <section className='py-16 md:py-20 border-t border-white/5'>
+      <section className={`py-16 md:py-20 ${DARK}`}>
         <div className='container max-w-7xl mx-auto px-6'>
           <a
             href={IBE_EDITIONS['2026'].path}
@@ -500,7 +520,7 @@ export default function IBE2027({ locale }: Props) {
       </section>
 
       {/* ── FINAL CTA ── */}
-      <section className='py-20 md:py-28 border-t border-white/5 relative overflow-hidden'>
+      <section className={`py-20 md:py-28 border-t border-white/5 relative overflow-hidden ${DARK}`}>
         <div className='absolute inset-0 grid-bg opacity-30' />
         <div className='relative z-10 container max-w-7xl mx-auto px-6 ibe-reveal'>
           <div className='flex items-center gap-6 mb-12'>

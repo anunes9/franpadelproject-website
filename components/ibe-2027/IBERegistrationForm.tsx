@@ -62,7 +62,7 @@ export default function IBERegistrationForm({ locale }: { locale: string }) {
   }
 
   return (
-    <div ref={ref} className='bg-white p-6 md:p-10 scroll-mt-28'>
+    <div ref={ref} className='bg-white p-6 md:p-10 scroll-mt-28 shadow-sm'>
       <form onSubmit={handleSubmit} className='space-y-6'>
         {status === 'success' && (
           <div role='status' className='bg-green-50 border border-green-200 text-green-800 px-4 py-3 flex items-center gap-2'>
