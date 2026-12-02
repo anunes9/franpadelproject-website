@@ -6,12 +6,14 @@ import {
   Zap,
   Target,
   Users,
+  History,
+  ArrowRight,
 } from 'lucide-react'
 import Image from 'next/image'
 import IBEStats from './IBEStats'
 import Contact from './Contact'
 import { getSignedImageUrls } from '@/lib/backblaze'
-import { IBE_GALLERY_IMAGES } from '@/lib/constants'
+import { CURRENT_IBE_EDITION, IBE_GALLERY_IMAGES } from '@/lib/constants'
 import { t } from '@/lib/i18n'
 
 interface IBERecapProps {
@@ -48,20 +50,6 @@ export default async function IBERecap({ locale }: IBERecapProps) {
 
   return (
     <>
-      <style>{`
-        @keyframes ibe-up {
-          from { opacity: 0; transform: translateY(2rem); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
-        .ibe-reveal {
-          animation: ibe-up 0.7s ease both;
-          animation-timeline: view();
-          animation-range: entry 0% entry 35%;
-        }
-        .ibe-reveal-delay-1 { animation-delay: 100ms; }
-        .ibe-reveal-delay-2 { animation-delay: 200ms; }
-      `}</style>
-
       <div
         className='min-h-screen overflow-x-hidden'
         style={{ background: '#0a1e33' }}
@@ -104,15 +92,19 @@ export default async function IBERecap({ locale }: IBERecapProps) {
             <div className='flex flex-wrap items-center gap-3 mb-8'>
               <span className='flex items-center gap-2 text-fran-teal border border-fran-teal/30 px-4 py-1.5 text-xs font-mono tracking-widest uppercase bg-fran-teal/5'>
                 <Globe className='w-3 h-3' />
-                Edition 2026
+                {t(locale, 'ibe', 'edition-2026')}
+              </span>
+              <span className='flex items-center gap-2 text-white/70 border border-white/20 px-4 py-1.5 text-xs font-mono tracking-widest uppercase'>
+                <History className='w-3 h-3' />
+                {t(locale, 'ibe', 'previous-edition')}
               </span>
               <span className='flex items-center gap-2 text-white/50 border border-white/10 px-4 py-1.5 text-xs font-mono tracking-widest uppercase'>
                 <Calendar className='w-3 h-3' />
-                April
+                {t(locale, 'ibe', 'sessions')}
               </span>
               <span className='flex items-center gap-2 text-white/50 border border-white/10 px-4 py-1.5 text-xs font-mono tracking-widest uppercase'>
                 <MapPin className='w-3 h-3' />
-                Madrid, Spain
+                {t(locale, 'ibe', 'location-value')}
               </span>
             </div>
 
@@ -141,6 +133,17 @@ export default async function IBERecap({ locale }: IBERecapProps) {
                 {t(locale, 'ibe', 'hero-description')}
               </p>
             </div>
+
+            <a
+              href={CURRENT_IBE_EDITION.path}
+              className='group mt-10 inline-flex flex-wrap items-center gap-x-3 gap-y-1 border border-fran-teal/30 bg-fran-teal/5 px-5 py-3 text-sm text-white hover:bg-fran-teal/10 transition-colors'
+            >
+              <span className='text-fran-teal font-mono text-xs tracking-widest uppercase'>
+                {t(locale, 'ibe', 'next-edition-banner-tag')}
+              </span>
+              <span className='font-bold'>{t(locale, 'ibe', 'next-edition-banner')}</span>
+              <ArrowRight className='w-4 h-4 text-fran-teal group-hover:translate-x-1 transition-transform' />
+            </a>
           </div>
 
           <div className='absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#0a1e33] to-transparent' />
@@ -149,7 +152,14 @@ export default async function IBERecap({ locale }: IBERecapProps) {
         {/* ── STATS BAR ── */}
         <section className='relative z-10 border-y border-white/5'>
           <div className='container max-w-7xl mx-auto px-6 py-16'>
-            <IBEStats />
+            <IBEStats
+              labels={[
+                t(locale, 'ibe', 'stat-days'),
+                t(locale, 'ibe', 'stat-players'),
+                t(locale, 'ibe', 'stat-court-hours'),
+                t(locale, 'ibe', 'stat-countries'),
+              ]}
+            />
           </div>
         </section>
 
@@ -180,7 +190,7 @@ export default async function IBERecap({ locale }: IBERecapProps) {
                 </div>
                 <div className='mt-10'>
                   <a
-                    href='#contact'
+                    href={CURRENT_IBE_EDITION.path}
                     className='group inline-flex items-center gap-3 bg-fran-teal text-fran-navy px-7 py-3.5 font-bold uppercase tracking-wider text-sm hover:bg-white transition-colors clip-corner-br'
                   >
                     {t(locale, 'ibe', 'join-next-edition')}
@@ -201,12 +211,14 @@ export default async function IBERecap({ locale }: IBERecapProps) {
                 </div>
                 <div className='absolute -bottom-6 -left-6 glass-panel px-6 py-5 clip-corner-tl hidden md:block'>
                   <p className='text-fran-teal text-xs font-mono tracking-widest uppercase mb-1'>
-                    Location
+                    {t(locale, 'ibe', 'location')}
                   </p>
                   <p className='text-white font-display font-black text-xl'>
-                    Madrid, Spain
+                    {t(locale, 'ibe', 'location-value')}
                   </p>
-                  <p className='text-white/40 text-sm mt-0.5'>September 2025</p>
+                  <p className='text-white/40 text-sm mt-0.5'>
+                    {t(locale, 'ibe', 'location-dates')}
+                  </p>
                 </div>
                 <div className='absolute -top-4 -right-4 w-16 h-16 border-t-2 border-r-2 border-fran-teal/30' />
               </div>
@@ -434,10 +446,10 @@ export default async function IBERecap({ locale }: IBERecapProps) {
               </div>
               <div className='flex flex-col sm:flex-row gap-4'>
                 <a
-                  href='#contact'
+                  href={CURRENT_IBE_EDITION.path}
                   className='group inline-flex items-center gap-3 bg-fran-teal text-fran-navy px-8 py-4 font-bold uppercase tracking-wider text-sm hover:bg-white transition-colors clip-corner-br'
                 >
-                  {t(locale, 'ibe', 'get-in-touch')}
+                  {t(locale, 'ibe', 'see-next-edition')}
                   <ChevronRight className='w-4 h-4 group-hover:translate-x-1 transition-transform' />
                 </a>
                 <a

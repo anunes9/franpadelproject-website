@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+// Labels are passed in (translated) by the server component, in this order
 const STATS = [
-  { value: 4, prefix: '', suffix: '', label: 'Days of Training' },
-  { value: 12, prefix: '', suffix: '', label: 'Players' },
-  { value: 3, prefix: '+', suffix: '', label: 'Court Hours Daily' },
-  { value: 2, prefix: '', suffix: '', label: 'Countries' },
+  { value: 4, prefix: '', suffix: '' },
+  { value: 12, prefix: '', suffix: '' },
+  { value: 3, prefix: '+', suffix: '' },
+  { value: 2, prefix: '', suffix: '' },
 ]
 
 function Counter({ target, prefix, suffix }: { target: number; prefix: string; suffix: string }) {
@@ -34,7 +35,7 @@ function Counter({ target, prefix, suffix }: { target: number; prefix: string; s
   return <span ref={ref}>{prefix}{count}{suffix}</span>
 }
 
-export default function IBEStats() {
+export default function IBEStats({ labels }: { labels: string[] }) {
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-0">
       {STATS.map((s, i) => (
@@ -45,7 +46,7 @@ export default function IBEStats() {
           <div className="font-display font-black text-5xl md:text-7xl text-fran-teal leading-none tabular-nums mb-2">
             <Counter target={s.value} prefix={s.prefix} suffix={s.suffix} />
           </div>
-          <div className="text-white/40 text-xs font-mono tracking-widest uppercase">{s.label}</div>
+          <div className="text-white/40 text-xs font-mono tracking-widest uppercase">{labels[i]}</div>
           <div className="absolute top-0 left-0 w-0.5 h-8 bg-fran-teal/40" />
         </div>
       ))}

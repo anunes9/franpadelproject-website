@@ -144,6 +144,23 @@
   clip-path: polygon(20px 0, 100% 0, 100% 100%, 0 100%, 0 20px);
 }
 
+/* Scroll-driven reveal used on the IBE pages */
+@keyframes ibe-up {
+  from { opacity: 0; transform: translateY(2rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.ibe-reveal {
+  animation: ibe-up 0.7s ease both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 35%;
+}
+.ibe-reveal-delay-1 { animation-delay: 100ms; }
+.ibe-reveal-delay-2 { animation-delay: 200ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ibe-reveal { animation: none; }
+}
+
 /* Body background styles */
 body {
   background-color: #0f2640;
