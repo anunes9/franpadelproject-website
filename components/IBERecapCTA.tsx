@@ -1,5 +1,6 @@
 import { ArrowRight, MapPin, Calendar } from 'lucide-react'
 import { t } from '@/lib/i18n'
+import { CURRENT_IBE_EDITION, IBE_EDITIONS } from '@/lib/constants'
 
 interface IBERecapCTAProps {
   locale: string
@@ -73,17 +74,17 @@ export default function IBERecapCTA({ locale }: IBERecapCTAProps) {
 
             <div className="flex flex-wrap gap-4">
               <a
-                href="/ibe"
+                href={CURRENT_IBE_EDITION.path}
                 className="group inline-flex items-center gap-3 bg-fran-teal text-fran-navy px-7 py-3.5 font-bold uppercase tracking-wider text-sm hover:bg-white transition-colors clip-corner-br"
               >
-                {t(locale, 'ibe-cta', 'watch-recap')}
+                {t(locale, 'ibe-cta', 'register')}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
               <a
-                href="#contact"
+                href={IBE_EDITIONS['2026'].path}
                 className="inline-flex items-center gap-3 border border-white/20 text-white px-7 py-3.5 font-bold uppercase tracking-wider text-sm hover:bg-white/5 transition-colors"
               >
-                {t(locale, 'ibe-cta', 'join-next')}
+                {t(locale, 'ibe-cta', 'see-recap')}
               </a>
             </div>
           </div>
@@ -91,10 +92,10 @@ export default function IBERecapCTA({ locale }: IBERecapCTAProps) {
           {/* Right: stats strip */}
           <div className="grid grid-cols-2 gap-px bg-white/5">
             {[
-              { value: '16', label: t(locale, 'ibe-cta', 'stat-players') },
-              { value: '4', label: t(locale, 'ibe-cta', 'stat-days') },
-              { value: '2', label: t(locale, 'ibe-cta', 'stat-countries') },
-              { value: '1', label: t(locale, 'ibe-cta', 'stat-methodology') },
+              { value: '3–4', label: t(locale, 'ibe-cta', 'stat-days') },
+              { value: '8–16', label: t(locale, 'ibe-cta', 'stat-players') },
+              { value: '3h', label: t(locale, 'ibe-cta', 'stat-padel-per-day') },
+              { value: '2', label: t(locale, 'ibe-cta', 'stat-academies') },
             ].map((stat, i) => (
               <div key={i} className="bg-[#0a1e33] p-8 group hover:bg-fran-navy/60 transition-colors duration-300">
                 <p

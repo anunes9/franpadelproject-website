@@ -15,7 +15,7 @@ export const NAV_LINKS = [
     href: 'https://app.franpadelproject.com/',
     target: '_blank',
   },
-  { name: 'IBE', href: '/ibe' },
+  { name: 'IBE', href: '/ibe-2027' },
 ]
 
 export const CLINICS: ServiceItem[] = [
@@ -167,6 +167,108 @@ export const IBE_GALLERY_IMAGES: string[] = [
   'IBE/ABRIL_DIA_2/FP_IBE2026_abril-21.jpg',
   'IBE/ABRIL_DIA_2/FP_IBE2026_abril-49.jpg',
   'IBE/ABRIL_DIA_2/FP_IBE2026_abril-32.jpg',
+]
+
+// ── Iberian Padel Experience editions ──
+export interface IBESession {
+  /** ISO date (YYYY-MM-DD) or month (YYYY-MM) when exact dates are not yet known */
+  startDate: string
+  endDate: string
+  /** Exact dates confirmed? When false the UI shows "dates TBA" */
+  datesConfirmed: boolean
+}
+
+export interface IBEEdition {
+  year: number
+  path: string
+  partner: string
+  venue: { name: string; locality: string; country: string }
+  sessions: IBESession[]
+}
+
+export const IBE_EDITIONS: Record<'2026' | '2027', IBEEdition> = {
+  '2026': {
+    year: 2026,
+    path: '/ibe-2026',
+    partner: 'CEPAC',
+    venue: { name: 'Madrid', locality: 'Madrid', country: 'ES' },
+    sessions: [
+      { startDate: '2026-04', endDate: '2026-04', datesConfirmed: false },
+      { startDate: '2026-09', endDate: '2026-09', datesConfirmed: false },
+    ],
+  },
+  '2027': {
+    year: 2027,
+    path: '/ibe-2027',
+    partner: 'Legend Padel Academy',
+    venue: { name: 'Padel G24', locality: 'Madrid', country: 'ES' },
+    // TODO: set exact dates (YYYY-MM-DD) and datesConfirmed: true once confirmed
+    sessions: [{ startDate: '2027-04', endDate: '2027-04', datesConfirmed: false }],
+  },
+}
+
+export const CURRENT_IBE_EDITION = IBE_EDITIONS['2027']
+
+export type IBEFormat = '3d' | '4d'
+
+export const IBE_2027_PRICING: {
+  format: IBEFormat
+  days: number
+  padelSessions: number
+  physicalSessions: number
+  talks: number
+  prices: { players: number; price: number }[]
+}[] = [
+  {
+    format: '3d',
+    days: 3,
+    padelSessions: 6,
+    physicalSessions: 1,
+    talks: 1,
+    prices: [
+      { players: 8, price: 520.25 },
+      { players: 12, price: 505.55 },
+      { players: 16, price: 445.0 },
+    ],
+  },
+  {
+    format: '4d',
+    days: 4,
+    padelSessions: 8,
+    physicalSessions: 2,
+    talks: 1,
+    prices: [
+      { players: 8, price: 690.0 },
+      { players: 12, price: 630.0 },
+      { players: 16, price: 582.5 },
+    ],
+  },
+]
+
+export interface IBECoach {
+  /** Key used for locale strings (`<id>-role`, `<id>-bullet-N`) */
+  id: string
+  name: string
+  image: string
+  bullets: number
+}
+
+export const IBE_2027_HEAD_COACHES: IBECoach[] = [
+  { id: 'matias', name: 'Matías Díaz Sangiorgio', image: '/assets/ibe-2027/matias-diaz-sangiorgio.png', bullets: 0 },
+  { id: 'cristian', name: 'Cristian Gutiérrez', image: '/assets/ibe-2027/cristian-gutierrez.png', bullets: 0 },
+  { id: 'carlos', name: 'Carlos Pozzoni', image: '/assets/ibe-2027/carlos-pozzoni.jpg', bullets: 0 },
+]
+
+export const IBE_2027_ASSISTANT_COACHES: IBECoach[] = [
+  { id: 'jaime', name: 'Jaime Garcés Díez', image: '/assets/ibe-2027/jaime-garces-diez.jpg', bullets: 3 },
+  { id: 'candido', name: 'Cándido Alfaro', image: '/assets/ibe-2027/candido-alfaro.jpg', bullets: 3 },
+  { id: 'mario', name: 'Mario Spinelli', image: '/assets/ibe-2027/mario-spinelli.jpg', bullets: 3 },
+]
+
+export const IBE_2027_HISTORIC_FIGURES = [
+  { id: 'hac', name: 'Horácio Alvarez Clementi' },
+  { id: 'malacalza', name: 'Gastón Malacalza' },
+  { id: 'warrior', name: 'Matías Díaz Sangiorgio, “El Warrior”' },
 ]
 
 export interface PartnerClub {
