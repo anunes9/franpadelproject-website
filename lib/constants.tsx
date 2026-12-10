@@ -149,7 +149,7 @@ export const SPONSORS: Sponsor[] = [
   {
     name: 'Proframe',
     logo: '/assets/proframe.png',
-    url: 'https://www.instagram.com/pro.frame_/',
+    url: 'https://proframe.pt',
   },
   {
     name: 'AN',
