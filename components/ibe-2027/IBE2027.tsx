@@ -1,12 +1,12 @@
 import Image from 'next/image'
 import { ArrowRight, Calendar, ChevronRight, Globe, Instagram, Mail, MapPin } from 'lucide-react'
 import { t } from '@/lib/i18n'
-import { formatPrice, formatSessionDates } from '@/lib/ibe'
+import { formatSessionDates } from '@/lib/ibe'
 import {
   IBE_2027_ASSISTANT_COACHES,
   IBE_2027_HEAD_COACHES,
   IBE_2027_HISTORIC_FIGURES,
-  IBE_2027_PRICING,
+  IBE_2027_FORMATS,
   IBE_EDITIONS,
   IBECoach,
 } from '@/lib/constants'
@@ -179,10 +179,10 @@ export default function IBE2027({ locale }: Props) {
                   <ChevronRight className='w-4 h-4 group-hover:translate-x-1 transition-transform' />
                 </a>
                 <a
-                  href='#pricing'
+                  href='#formats'
                   className='inline-flex items-center gap-3 border border-white/20 text-white px-7 py-3.5 font-bold uppercase tracking-wider text-sm hover:bg-white/5 transition-colors'
                 >
-                  {tr('cta-pricing')}
+                  {tr('cta-formats')}
                 </a>
               </div>
 
@@ -408,59 +408,55 @@ export default function IBE2027({ locale }: Props) {
         </div>
       </section>
 
-      {/* ── PRICING ── */}
-      <section id='pricing' className={`py-20 md:py-28 scroll-mt-20 ${LIGHT}`}>
+      {/* ── FORMATS (prices are sent after registration) ── */}
+      <section id='formats' className={`py-20 md:py-28 scroll-mt-20 ${LIGHT}`}>
         <div className='container max-w-7xl mx-auto px-6'>
-          <SectionLabel light>{tr('pricing-tag')}</SectionLabel>
-          <SectionTitle light className='!mb-4'>
-            {tr('pricing-title')}
-          </SectionTitle>
-          <p className='text-fran-navy/70 text-base md:text-lg mb-12'>{tr('pricing-note')}</p>
+          <SectionLabel light>{tr('formats-tag')}</SectionLabel>
+          <SectionTitle light>{tr('formats-title')}</SectionTitle>
 
-          <div className='space-y-6'>
-            {IBE_2027_PRICING.map((p) => (
-              <div key={p.format} className='grid grid-cols-1 lg:grid-cols-[1.2fr_2fr] gap-3 ibe-reveal'>
-                <div className='bg-fran-navy p-7 md:p-8 flex flex-col'>
-                  <h3 className='font-display font-black text-2xl md:text-3xl text-white mb-4'>
-                    {tr(`format-${p.format}`)}
-                  </h3>
-                  <ul className='space-y-1.5 text-white/75 text-sm md:text-base mb-6'>
-                    <li>
-                      {p.padelSessions} {tr('padel-sessions')}
+          <div className='grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6'>
+            {IBE_2027_FORMATS.map((f) => (
+              <div key={f.format} className='bg-fran-navy p-8 md:p-10 flex flex-col border-t-4 border-fran-teal ibe-reveal'>
+                <h3 className='font-display font-black text-3xl md:text-4xl text-white mb-6'>
+                  {tr(`format-${f.format}`)}
+                </h3>
+                <ul className='space-y-3 text-white/80 text-base md:text-lg mb-8'>
+                  {[
+                    `${f.padelSessions} ${tr('padel-sessions')}`,
+                    `${f.physicalSessions} ${tr(f.physicalSessions === 1 ? 'physical-session' : 'physical-sessions')}`,
+                    `${f.talks} ${tr('talk')}`,
+                  ].map((item) => (
+                    <li key={item} className='flex gap-3'>
+                      <span className='mt-2.5 w-1.5 h-1.5 shrink-0 bg-fran-teal' aria-hidden />
+                      {item}
                     </li>
-                    <li>
-                      {p.physicalSessions} {tr(p.physicalSessions === 1 ? 'physical-session' : 'physical-sessions')}
-                    </li>
-                    <li>
-                      {p.talks} {tr('talk')}
-                    </li>
-                  </ul>
-                  <a
-                    href={`#register-${p.format}`}
-                    className='group mt-auto inline-flex items-center gap-2 self-start text-fran-teal font-bold uppercase tracking-wider text-xs hover:text-white transition-colors'
-                  >
-                    {tr('choose-format')}
-                    <ArrowRight className='w-4 h-4 group-hover:translate-x-1 transition-transform' />
-                  </a>
-                </div>
-                <div className='grid grid-cols-1 sm:grid-cols-3 gap-3'>
-                  {p.prices.map((x) => (
-                    <div key={x.players} className='bg-[#f4f6f6] p-7 md:p-8 flex flex-col justify-center'>
-                      <p className='text-green-600 text-xs font-mono font-bold tracking-widest uppercase mb-3'>
-                        {x.players} {tr('players')}
-                      </p>
-                      <p
-                        className='font-display font-black text-fran-navy leading-none whitespace-nowrap'
-                        style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)' }}
-                      >
-                        {formatPrice(locale, x.price)}
-                      </p>
-                      <p className='text-fran-navy/50 text-xs mt-2'>{tr('per-person')}</p>
-                    </div>
                   ))}
-                </div>
+                </ul>
+                <a
+                  href={`#register-${f.format}`}
+                  className='group mt-auto inline-flex items-center gap-2 self-start text-fran-teal font-bold uppercase tracking-wider text-xs hover:text-white transition-colors'
+                >
+                  {tr('choose-format')}
+                  <ArrowRight className='w-4 h-4 group-hover:translate-x-1 transition-transform' />
+                </a>
               </div>
             ))}
+          </div>
+
+          <div className='mt-6 bg-[#f4f6f6] border-l-4 border-fran-teal p-7 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 ibe-reveal'>
+            <div>
+              <h3 className='font-display font-black text-xl md:text-2xl text-fran-navy mb-2'>
+                {tr('prices-callout-title')}
+              </h3>
+              <p className='text-fran-navy/70 text-sm md:text-base max-w-2xl'>{tr('prices-callout-desc')}</p>
+            </div>
+            <a
+              href='#register'
+              className='group inline-flex items-center gap-3 shrink-0 bg-fran-navy text-white px-7 py-3.5 font-bold uppercase tracking-wider text-sm hover:bg-fran-teal hover:text-fran-navy transition-colors clip-corner-br'
+            >
+              {tr('prices-callout-cta')}
+              <ChevronRight className='w-4 h-4 group-hover:translate-x-1 transition-transform' />
+            </a>
           </div>
         </div>
       </section>

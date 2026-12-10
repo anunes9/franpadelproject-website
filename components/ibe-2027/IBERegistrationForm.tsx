@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useRef, useState } from 'react'
 import { AlertCircle, CheckCircle } from 'lucide-react'
 import { t } from '@/lib/i18n'
-import { IBE_2027_PRICING, IBEFormat } from '@/lib/constants'
+import { IBE_2027_FORMATS, IBEFormat } from '@/lib/constants'
 
 const LEVELS = ['beginner', 'intermediate', 'advanced', 'competition'] as const
 
@@ -80,7 +80,7 @@ export default function IBERegistrationForm({ locale }: { locale: string }) {
         <fieldset>
           <legend className={labelClass}>{tr('form-format')}</legend>
           <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
-            {IBE_2027_PRICING.map((p) => (
+            {IBE_2027_FORMATS.map((p) => (
               <label
                 key={p.format}
                 className={`cursor-pointer border-2 px-4 py-3 transition-colors ${
