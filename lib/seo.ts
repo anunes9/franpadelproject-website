@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import { IBE_EDITIONS, IBE_2027_PRICING } from './constants'
+import { IBE_EDITIONS } from './constants'
 
 export const SITE_URL = 'https://franpadelproject.com'
 const INSTAGRAM_URL = 'https://www.instagram.com/franfreitas.padel'
@@ -173,7 +173,6 @@ export function generateStructuredData(locale: string, page: string) {
 export function generateEventStructuredData(locale: string, editionKey: keyof typeof IBE_EDITIONS) {
   const edition = IBE_EDITIONS[editionKey]
   const isPt = locale === 'pt'
-  const prices = editionKey === '2027' ? IBE_2027_PRICING.flatMap((p) => p.prices.map((x) => x.price)) : []
 
   return edition.sessions.map((session) => ({
     '@context': 'https://schema.org',
@@ -199,16 +198,6 @@ export function generateEventStructuredData(locale: string, editionKey: keyof ty
       { '@type': 'Organization', name: 'Fran Padel Project', url: SITE_URL },
       { '@type': 'Organization', name: edition.partner },
     ],
-    ...(prices.length > 0 && {
-      offers: {
-        '@type': 'AggregateOffer',
-        priceCurrency: 'EUR',
-        lowPrice: Math.min(...prices),
-        highPrice: Math.max(...prices),
-        availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}${edition.path}`,
-      },
-    }),
     url: `${SITE_URL}${edition.path}`,
   }))
 }

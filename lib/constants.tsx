@@ -15,7 +15,7 @@ export const NAV_LINKS = [
     href: 'https://app.franpadelproject.com/',
     target: '_blank',
   },
-  { name: 'IBE', href: '/ibe-2027' },
+  { name: 'IBE 2027', href: '/ibe-2027' },
 ]
 
 export const CLINICS: ServiceItem[] = [
@@ -211,38 +211,16 @@ export const CURRENT_IBE_EDITION = IBE_EDITIONS['2027']
 
 export type IBEFormat = '3d' | '4d'
 
-export const IBE_2027_PRICING: {
+// Prices are not published: they depend on group size and are sent after registration
+export const IBE_2027_FORMATS: {
   format: IBEFormat
   days: number
   padelSessions: number
   physicalSessions: number
   talks: number
-  prices: { players: number; price: number }[]
 }[] = [
-  {
-    format: '3d',
-    days: 3,
-    padelSessions: 6,
-    physicalSessions: 1,
-    talks: 1,
-    prices: [
-      { players: 8, price: 520.25 },
-      { players: 12, price: 505.55 },
-      { players: 16, price: 445.0 },
-    ],
-  },
-  {
-    format: '4d',
-    days: 4,
-    padelSessions: 8,
-    physicalSessions: 2,
-    talks: 1,
-    prices: [
-      { players: 8, price: 690.0 },
-      { players: 12, price: 630.0 },
-      { players: 16, price: 582.5 },
-    ],
-  },
+  { format: '3d', days: 3, padelSessions: 6, physicalSessions: 1, talks: 1 },
+  { format: '4d', days: 4, padelSessions: 8, physicalSessions: 2, talks: 1 },
 ]
 
 export interface IBECoach {

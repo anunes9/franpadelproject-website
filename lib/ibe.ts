@@ -26,11 +26,3 @@ export function formatSessionDates(locale: string, session: IBESession): string 
 
   return `${month.charAt(0).toUpperCase()}${month.slice(1)} · ${t(locale, 'ibe-2027', 'dates-tba')}`
 }
-
-export function formatPrice(locale: string, value: number): string {
-  return new Intl.NumberFormat(intlLocale(locale), {
-    style: 'currency',
-    currency: 'EUR',
-    minimumFractionDigits: 2,
-  }).format(value)
-}
